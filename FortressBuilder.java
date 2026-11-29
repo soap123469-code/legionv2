@@ -123,7 +123,12 @@ public class FortressBuilder {
     }
 
     static void build(ServerLevel level, BlockPos center, @Nullable BoundingBox keep) {
-        new Plan(level, center, keep, level.random.nextInt(4)).run();
+        new Plan(level, center, keep, level.random.nextInt(4), true).run();
+    }
+
+    /** Fortaleza para el jugador (la pide al constructor): sin guarnicion de saqueadores y con cofres vacios. */
+    public static void buildFriendly(ServerLevel level, BlockPos center) {
+        new Plan(level, new BlockPos(center.getX(), 0, center.getZ()), null, level.random.nextInt(4), false).run();
     }
 
     // ---------------- Plano de la fortaleza ----------------
@@ -133,9 +138,11 @@ public class FortressBuilder {
         final BoundingBox keep;
         final int rot;
         final RandomSource rnd;
+        final boolean hostile;
         final List<BlockPos> towerSpots = new ArrayList<>();
 
-        Plan(ServerLevel level, BlockPos c, @Nullable BoundingBox keep, int rot) {
+        Plan(ServerLevel level, BlockPos c, @Nullable BoundingBox keep, int rot, boolean hostile) {
+            this.hostile = hostile;
             this.level = level;
             this.c = c;
             this.keep = keep;
@@ -250,7 +257,7 @@ public class FortressBuilder {
             }
 
             // 6) guarnicion (al final, cuando ya esta construido)
-            QUEUE.add(this::spawnGarrison);
+            if (hostile) QUEUE.add(this::spawnGarrison);
         }
 
         int z(BlockPos w) { return w.getZ(); }
@@ -311,7 +318,7 @@ public class FortressBuilder {
                     BlockPos chest = at(x0 + dx, z0 + d - 2);
                     BlockPos pos = new BlockPos(chest.getX(), base, chest.getZ());
                     put(pos, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing));
-                    QUEUE.add(() -> RandomizableContainerBlockEntity.setLootTable(level, rnd, pos, LOOT));
+                    if (hostile) QUEUE.add(() -> RandomizableContainerBlockEntity.setLootTable(level, rnd, pos, LOOT));
                 }
             } else {
                 for (int dx = 1; dx <= 2; dx++) {                 // literas sencillas

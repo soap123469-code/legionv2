@@ -14,6 +14,7 @@ public class LegionConfig {
     public static final ForgeConfigSpec.DoubleValue INVASION_SCALE;
     public static final ForgeConfigSpec.IntValue INVASION_WAVES;
     public static final ForgeConfigSpec.IntValue INVASION_MIN_SOLDIERS;
+    public static final ForgeConfigSpec.IntValue BUILDER_BLOCKS_PER_TICK;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -37,6 +38,8 @@ public class LegionConfig {
                 .defineInRange("invasionWaves", 5, 1, 12);
         INVASION_MIN_SOLDIERS = b.comment("Soldados propios (a menos de 80 bloques) que hacen falta para que te invadan. 0 = siempre.")
                 .defineInRange("invasionMinSoldiers", 1, 0, 100);
+        BUILDER_BLOCKS_PER_TICK = b.comment("Bloques que coloca el constructor por tick (menos = se ve construir mas lento).")
+                .defineInRange("builderBlocksPerTick", 10, 1, 400);
         SPEC = b.build();
     }
 }

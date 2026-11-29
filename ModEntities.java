@@ -1,5 +1,6 @@
 package com.legionmod.thelegion;
 
+import com.legionmod.thelegion.entity.BuilderEntity;
 import com.legionmod.thelegion.entity.LegionnaireEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -16,4 +17,11 @@ public class ModEntities {
                     .sized(0.6F, 1.8F)
                     .clientTrackingRange(10)
                     .build("legionnaire"));
+
+    /** El Constructor: un aldeano normal con traje de albañil que abre el menu de obras. */
+    public static final RegistryObject<EntityType<BuilderEntity>> BUILDER = ENTITIES.register("builder",
+            () -> EntityType.Builder.of(BuilderEntity::new, MobCategory.MISC)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(10)
+                    .build("builder"));
 }

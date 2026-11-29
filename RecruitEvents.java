@@ -22,6 +22,7 @@ public class RecruitEvents {
     @SubscribeEvent
     public static void onInteract(PlayerInteractEvent.EntityInteract event) {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
+        if (event.getTarget() instanceof BuilderEntity) return;      // los constructores no se reclutan
         if (!(event.getTarget() instanceof Villager villager)) return;
         Player player = event.getEntity();
         ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);

@@ -54,5 +54,26 @@ Cada 30-45 minutos reales (invasionMinMinutes / invasionMaxMinutes) y si tienes 
 - Ganar: efecto Heroe de la Aldea (2 dias), esmeraldas y experiencia. Si mueres o te alejas mas de 160 bloques, la invasion termina. Maximo 15 minutos.
 - /legion invasion (operadores): empieza una ahora mismo para probar.
 
+## El Constructor
+Un aldeano normal (con su nariz) con traje de albañil que construye por ti, a cambio de materiales de tu inventario.
+- **Conseguirlo:** crea los **Planos de Constructor** (3 papeles + 1 palo + 1 lingote de hierro, sin forma) y haz clic derecho a un aldeano.
+  Para pruebas: /give @s thelegion:builder_spawn_egg. Los constructores no se reclutan como soldados.
+- **Usarlo:** mira (apuntando a un bloque del suelo) el lugar donde quieres construir, haz clic derecho al constructor y elige una obra.
+  Pasa el cursor sobre cada obra para ver los materiales que pide. Si te faltan, te dice cuales. En creativo es gratis.
+- **Casas** (se orientan con la puerta hacia ti): cabaña 5x5 (30 tablones, 4 troncos, 8 piedra, 2 paneles de vidrio),
+  casa mediana 7x7 (50 tablones, 5 troncos, 10 piedra, 4 vidrio), casa grande 9x9 de 2 pisos (90, 10, 24, 8).
+  Cimientos de piedra, paredes, ventanas, techo, puerta, cama, mesa de trabajo, cofre y luz.
+- **Preparar terreno** (20 piedra, 2 troncos, 2 hierro): en un circulo de 11 bloques quita arboles y plantas, nivela (corta o rellena
+  hasta 4 bloques), agrega escalones hacia el terreno natural en las 4 direcciones y farolillos en el borde. No toca lagos ni construcciones.
+- **Muros** (tramo de 24 bloques, de lado a lado frente a ti, siguiendo el terreno y con cimientos): bajo = 3 de alto (48 piedra);
+  medio = 5 de alto, 2 de grosor, pasarela y escaleras de mano (96 piedra, 8 troncos); alto = 8 de alto, 3 de grosor, pasarela, almenas y
+  escaleras (192 piedra, 16 troncos, 24 tablones).
+- **Puerta de muralla con redstone** (12 hierro, 24 piedra, 2 redstone): portal de piedra con puertas dobles de hierro y placas de
+  presion a cada lado: se abren solas al acercarte (por fuera y por dentro). Unelo a tus muros.
+- **Fortaleza** (300 piedra, 30 troncos, 60 tablones, 8 hierro): la misma muralla con torres, patio, armeria y barracas de las fortalezas
+  de saqueadores, pero tuya: sin guarnicion y con cofres vacios.
+- Los bloques se colocan poco a poco (builderBlocksPerTick en config/thelegion-common.toml).
+- No quita ni pisa construcciones tuyas al despejar (solo arboles, plantas y terreno natural), pero los muros y casas si pisan lo que tengan encima.
+
 ## Epic Fight
 Opcional. El parche de Epic Fight para los legionarios se agrega mas adelante, cuando se pruebe con tu version.
